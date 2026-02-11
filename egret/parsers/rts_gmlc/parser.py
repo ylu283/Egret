@@ -562,7 +562,7 @@ def _read_generators(base_dir:str, elements:dict, bus_id_to_name:dict) -> None:
                     yield (i, val)
                 except:
                     return
-        x = {i: round(val*pmax, 1)
+        x = {i: round(val*pmax, 4)
              for i,val in valid_output_pcts()
             }
         fuel_field_count = len(x)
@@ -575,7 +575,7 @@ def _read_generators(base_dir:str, elements:dict, bus_id_to_name:dict) -> None:
             for i in range(1,fuel_field_count):
                 f[i] = (((x[i]-x[i-1])*(float(row[f'HR_incr_{i}'])*1000. / 1000000.))) + f[i-1]
 
-            F_COEFF = [ (x[i], round(f[i],2)) for i in range(fuel_field_count) if (((i == 0) or (x[i-1],f[i-1]) != (x[i], f[i])) and (x[i], f[i]) != (0.,0.)) ]
+            F_COEFF = [ (x[i], round(f[i],6)) for i in range(fuel_field_count) if (((i == 0) or (x[i-1],f[i-1]) != (x[i], f[i])) and (x[i], f[i]) != (0.,0.)) ]
             if F_COEFF == []:
                 F_COEFF = [(pmax, 0.0)]
             gen_dict["p_fuel"] = {"data_type": "fuel_curve", "values": F_COEFF }
