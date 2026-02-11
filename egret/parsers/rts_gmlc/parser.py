@@ -445,8 +445,8 @@ def _read_branches(base_dir:str, elements:dict, bus_id_to_name:dict) -> None:
     for idx,row in branch_df.iterrows():
 
         branch_dict = {
-            "from_bus": bus_id_to_name[str(row['From Bus'])], 
-            "to_bus": bus_id_to_name[str(row['To Bus'])],
+            "from_bus": bus_id_to_name[str(int(row['From Bus']))], 
+            "to_bus": bus_id_to_name[str(int(row['To Bus']))],
             "in_service": True,
             "resistance": float(row['R']),
             "reactance": float(row['X']),
